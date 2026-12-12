@@ -72,4 +72,12 @@ if (!readFileSync(target).equals(source)) {
   die("the copy in the output directory does not match POSTS.json");
 }
 
+// Summarise the validated posts by their status IDs so the run log shows
+// exactly which posts were checked, not just how many.
+const statusIds = posts.map((item) => {
+  const match = (item as string).match(/\/status\/([0-9]+)$/);
+  return match ? match[1] : item;
+});
+
 console.log(`main.ts: validated ${posts.length} post(s), copied POSTS.json to ${outputDir}`);
+console.log(`main.ts: validated status IDs: ${statusIds.join(", ")}`);
